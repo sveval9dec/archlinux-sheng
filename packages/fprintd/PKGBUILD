@@ -28,7 +28,7 @@ source=("fprintd-v$pkgver.tar.gz::https://gitlab.freedesktop.org/libfprint/fprin
 sha256sums=('SKIP')
 
 build() {
-  cd "$srcdir"/fprintd-* || exit 1
+  cd "$(find "$srcdir" -mindepth 1 -maxdepth 1 -type d -name 'fprintd-*' | head -n1)" || exit 1
   meson setup build --prefix=/usr \
     -Dman=false \
     -Dgtk_doc=false \
@@ -38,7 +38,7 @@ build() {
 }
 
 package() {
-  cd "$srcdir"/fprintd-* || exit 1
+  cd "$(find "$srcdir" -mindepth 1 -maxdepth 1 -type d -name 'fprintd-*' | head -n1)" || exit 1
   DESTDIR="$pkgdir" meson install --no-rebuild -C build
 
   # 硬校验：xiaomi-sheng-fingerprint 的集成完全依赖这两样，少一个指纹就是哑的。
